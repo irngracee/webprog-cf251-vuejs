@@ -1,21 +1,295 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>My first Vue page</title>
-    <link rel="stylesheet" href="../css/style.css?version=.0.2">
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Personal Profile</title>
+
+    <link rel="stylesheet" href="../css/style.css?v=4">
 </head>
+
 <body>
 
-    <h1>Vue Example</h1>
-
-    <p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
-
     <div id="app">
-        {{ message }}
+
+        <section class="vue-example">
+
+            <h1>Vue Example</h1>
+
+            <p v-pre>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+
+            <div class="vue-message">
+                {{ message }}
+            </div>
+
+        </section>
+
+        <nav class="navbar">
+
+            <a href="#top" class="logo">Personal Profile</a>
+
+            <button class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-controls="nav-links"
+                    :aria-expanded="menuOpen"
+                    @click="toggleMenu">
+                ☰
+            </button>
+
+            <div class="nav-links"
+                 id="nav-links"
+                 :class="{ active: menuOpen }">
+
+                <a v-for="link in navLinks"
+                   :key="link.href"
+                   :href="link.href"
+                   :class="{ active: activeSection === link.href }"
+                   @click="selectSection(link.href)">
+                    {{ link.label }}
+                </a>
+
+            </div>
+
+        </nav>
+
+        <main class="container" id="top">
+
+            <h1 class="page-title">Personal Profile Web Page</h1>
+
+            <div class="profile-section">
+
+                <div class="profile-picture">
+
+                    <img
+                        :src="profilePicture"
+                        alt="My Profile Picture"
+                        width="200"
+                        height="200"
+                    >
+
+                </div>
+
+                <div class="profile-info">
+
+                    <div class="welcome-label">
+                        WELCOME TO MY WEBSITE
+                    </div>
+
+                    <h2>{{ name }}</h2>
+
+                    <p>{{ welcomeMessage }}</p>
+
+                    <p>{{ program }}</p>
+
+                    <a href="#about-me"
+                       class="explore-button"
+                       @click="selectSection('#about-me')">
+                        Get to Know Me
+                    </a>
+
+                </div>
+
+            </div>
+
+            <section class="profile-card" id="education">
+
+                <h2>Education / Achievements</h2>
+
+                <p>{{ educationDescription }}</p>
+
+            </section>
+
+            <section class="profile-card" id="course">
+
+                <h2>Course</h2>
+
+                <p>{{ course }}</p>
+
+            </section>
+
+            <section class="profile-card" id="experience">
+
+                <h2>IT Experience</h2>
+
+                <p>{{ experience }}</p>
+
+            </section>
+
+            <section class="profile-card" id="hobbies">
+
+                <h2>Hobbies &amp; Interests</h2>
+
+                <ul>
+                    <li v-for="hobby in hobbies" :key="hobby">
+                        {{ hobby }}
+                    </li>
+                </ul>
+
+            </section>
+
+            <section class="profile-card" id="goals">
+
+                <h2>Goals in Life / Dream</h2>
+
+                <ol>
+                    <li v-for="goal in goals" :key="goal">
+                        {{ goal }}
+                    </li>
+                </ol>
+
+            </section>
+
+            <section class="profile-card" id="gallery">
+
+                <h2>Picture Gallery</h2>
+
+                <button class="gallery-trigger"
+                        aria-label="View my dream bike"
+                        @click="openGallery">
+
+                    <img
+                        :src="dreamBike"
+                        alt="My Dream Bike"
+                        class="gallery-image"
+                        width="300"
+                        height="200"
+                    >
+
+                </button>
+
+                <p class="gallery-caption">
+                    My Dream Bike — Click to view
+                </p>
+
+            </section>
+
+            <section class="profile-card" id="favorite-websites">
+
+                <h2>My Favorite Websites</h2>
+
+                <a v-for="website in websites"
+                   :key="website.name"
+                   :href="website.url"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    {{ website.name }}
+                </a>
+
+            </section>
+
+            <section class="profile-card" id="skills">
+
+                <h2>My Skills</h2>
+
+                <div class="skills-container">
+
+                    <span class="skills"
+                          v-for="skill in skills"
+                          :key="skill">
+                        {{ skill }}
+                    </span>
+
+                </div>
+
+            </section>
+
+            <section class="profile-card" id="education-background">
+
+                <h2>My Education Background</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Level</th>
+                                <th scope="col">School</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr v-for="school in educationBackground"
+                                :key="school.level">
+
+                                <td>{{ school.level }}</td>
+
+                                <td>{{ school.name }}</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="profile-card" id="about-me">
+
+                <h2>About Me</h2>
+
+                <div class="about">
+
+                    {{ aboutBefore }}
+
+                    <span class="highlight">{{ aboutHighlight }}</span>.
+
+                    {{ aboutAfter }}
+
+                </div>
+
+            </section>
+
+            <a href="#top"
+               class="back-to-top"
+               @click="selectSection('#top')">
+                Back to Top ↑
+            </a>
+
+        </main>
+
+        <dialog class="image-dialog"
+                ref="imageDialog"
+                aria-label="Picture Gallery"
+                @click.self="closeGallery">
+
+            <button class="close-image"
+                    aria-label="Close picture"
+                    @click="closeGallery">
+                &times;
+            </button>
+
+            <img :src="dreamBike" alt="My Dream Bike">
+
+            <p>My Dream Bike</p>
+
+        </dialog>
+
+        <footer class="website-footer">
+
+            <p class="footer-name">{{ name }}</p>
+
+            <p>{{ footerProgram }}</p>
+
+            <p>
+                &copy; {{ year }} | All Rights Reserved
+            </p>
+
+        </footer>
+
     </div>
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <script src="../js/vue.js"></script>
+
+    <script src="../js/vue.js?v=4"></script>
 
 </body>
+
 </html>
