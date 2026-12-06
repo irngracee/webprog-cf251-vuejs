@@ -3,12 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Personal Profile</title>
 
-    <link rel="stylesheet" href="../css/style.css?v=4">
+    <link rel="stylesheet" href="../css/style.css?v=5">
 </head>
 
 <body>
@@ -19,10 +18,37 @@
 
             <h1>Vue Example</h1>
 
-            <p v-pre>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+            <p v-pre>
+                The message is taken from 'data' inside the Vue
+                instance by writing {{ message }} inside the div
+                with id="app".
+            </p>
 
             <div class="vue-message">
                 {{ message }}
+            </div>
+
+        </section>
+
+        <section class="food-example">
+
+            <h1>Example 'v-for' to create images and text</h1>
+
+            <p>
+                The 'v-for' directive is used to create images and
+                text based on the 'manyFoods' array in the Vue instance.
+            </p>
+
+            <div class="food-container">
+
+                <figure v-for="x in manyFoods" :key="x.name">
+
+                    <img v-bind:src="x.url" :alt="x.name">
+
+                    <figcaption>{{ x.name }}</figcaption>
+
+                </figure>
+
             </div>
 
         </section>
@@ -123,9 +149,11 @@
                 <h2>Hobbies &amp; Interests</h2>
 
                 <ul>
+
                     <li v-for="hobby in hobbies" :key="hobby">
                         {{ hobby }}
                     </li>
+
                 </ul>
 
             </section>
@@ -135,9 +163,11 @@
                 <h2>Goals in Life / Dream</h2>
 
                 <ol>
+
                     <li v-for="goal in goals" :key="goal">
                         {{ goal }}
                     </li>
+
                 </ol>
 
             </section>
@@ -205,10 +235,12 @@
                     <table>
 
                         <thead>
+
                             <tr>
                                 <th scope="col">Level</th>
                                 <th scope="col">School</th>
                             </tr>
+
                         </thead>
 
                         <tbody>
@@ -287,7 +319,7 @@
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
-    <script src="../js/vue.js?v=4"></script>
+    <script src="../js/vue.js?v=5"></script>
 
 </body>
 

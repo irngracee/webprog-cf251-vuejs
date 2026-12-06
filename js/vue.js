@@ -5,6 +5,37 @@ const app = Vue.createApp({
 
             message: "CSS and Javascript in their own folders/files",
 
+            manyFoods: [
+                {
+                    name: "Burrito",
+                    url: "images/img_burrito.svg"
+                },
+                {
+                    name: "Salad",
+                    url: "images/img_salad.svg"
+                },
+                {
+                    name: "Cake",
+                    url: "images/img_cake.svg"
+                },
+                {
+                    name: "Soup",
+                    url: "images/img_soup.svg"
+                },
+                {
+                    name: "Fish",
+                    url: "images/img_fish.svg"
+                },
+                {
+                    name: "Pizza",
+                    url: "images/img_pizza.svg"
+                },
+                {
+                    name: "Rice",
+                    url: "images/img_rice.svg"
+                }
+            ],
+
             name: "Irene Grace A. Gabuyo",
 
             welcomeMessage: "Welcome to my personal profile webpage!",
@@ -112,12 +143,17 @@ const app = Vue.createApp({
     methods: {
 
         toggleMenu() {
+
             this.menuOpen = !this.menuOpen
+
         },
 
         selectSection(section) {
+
             this.activeSection = section
+
             this.menuOpen = false
+
         },
 
         openGallery() {
@@ -125,7 +161,9 @@ const app = Vue.createApp({
             const dialog = this.$refs.imageDialog
 
             if (dialog && !dialog.open) {
+
                 dialog.showModal()
+
             }
 
         },
@@ -135,7 +173,9 @@ const app = Vue.createApp({
             const dialog = this.$refs.imageDialog
 
             if (dialog && dialog.open) {
+
                 dialog.close()
+
             }
 
         },
@@ -149,10 +189,13 @@ const app = Vue.createApp({
             if (!("IntersectionObserver" in window)) {
 
                 cards.forEach(card => {
+
                     card.classList.add("reveal")
+
                 })
 
                 return
+
             }
 
             const observer = new IntersectionObserver(entries => {
@@ -174,7 +217,9 @@ const app = Vue.createApp({
             })
 
             cards.forEach(card => {
+
                 observer.observe(card)
+
             })
 
         },
@@ -182,7 +227,9 @@ const app = Vue.createApp({
         handleResize() {
 
             if (window.innerWidth > 900) {
+
                 this.menuOpen = false
+
             }
 
         },
@@ -190,7 +237,9 @@ const app = Vue.createApp({
         handleKeydown(event) {
 
             if (event.key === "Escape") {
+
                 this.menuOpen = false
+
             }
 
         }
